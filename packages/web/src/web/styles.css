@@ -1,0 +1,214 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --font-sans:
+    "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-ink: #0a0b0d;
+  --color-surface: #16181d;
+  --color-surface-2: #1e2128;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line-strong: rgba(255, 255, 255, 0.14);
+  --color-text: #f5f6f8;
+  --color-muted: #8a8f9c;
+  --color-accent: #5c6dfa;
+  --color-accent-from: #6d5ef8;
+  --color-accent-to: #4c7dff;
+  --color-danger: #ff4d5e;
+  --color-warn: #ffb020;
+
+  --radius-field: 12px;
+  --radius-card: 16px;
+  --radius-bubble: 20px;
+}
+
+:root {
+  --bg: #0a0b0d;
+  --surface: #16181d;
+  --surface-2: #1e2128;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #f5f6f8;
+  --muted: #8a8f9c;
+  --accent-from: #6d5ef8;
+  --accent-to: #4c7dff;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family:
+      "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "tnum" 0;
+  }
+
+  ::selection {
+    background: rgba(109, 94, 248, 0.35);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.18);
+    background-clip: content-box;
+  }
+}
+
+@utility grad-accent {
+  background-image: linear-gradient(135deg, #6d5ef8 0%, #4c7dff 100%);
+}
+
+@utility grad-text {
+  background-image: linear-gradient(135deg, #8b7dff 0%, #6ea0ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glow-accent {
+  box-shadow:
+    0 0 0 1px rgba(109, 94, 248, 0.35),
+    0 8px 40px -12px rgba(76, 125, 255, 0.45);
+}
+
+@utility label-xs {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* fondo: mesh viola-blu molto tenue, mai gradiente pieno */
+.app-shell {
+  position: relative;
+  isolation: isolate;
+}
+.app-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60rem 34rem at 12% -8%, rgba(109, 94, 248, 0.16), transparent 60%),
+    radial-gradient(52rem 30rem at 92% 4%, rgba(76, 125, 255, 0.12), transparent 62%),
+    radial-gradient(40rem 40rem at 50% 120%, rgba(109, 94, 248, 0.08), transparent 60%);
+  pointer-events: none;
+}
+
+/* markdown minimale per le risposte dell'assistente */
+.prose-chat {
+  font-size: 15px;
+  line-height: 1.68;
+}
+.prose-chat p {
+  margin: 0 0 0.7em;
+}
+.prose-chat p:last-child {
+  margin-bottom: 0;
+}
+.prose-chat strong {
+  color: #fff;
+  font-weight: 600;
+}
+.prose-chat ul,
+.prose-chat ol {
+  margin: 0.35em 0 0.8em;
+  padding-left: 1.15em;
+}
+.prose-chat li {
+  margin: 0.28em 0;
+}
+.prose-chat ul li::marker {
+  color: #7d8bff;
+}
+.prose-chat ol li::marker {
+  color: #7d8bff;
+  font-weight: 600;
+}
+.prose-chat a {
+  color: #8b9dff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-chat code {
+  background: rgba(255, 255, 255, 0.07);
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  font-size: 0.9em;
+}
+.prose-chat h1,
+.prose-chat h2,
+.prose-chat h3 {
+  font-size: 1.02em;
+  font-weight: 600;
+  color: #fff;
+  margin: 1em 0 0.4em;
+  letter-spacing: -0.01em;
+}
+.prose-chat hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 1em 0;
+}
+
+@keyframes dot-pulse {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+.dot-pulse > span {
+  animation: dot-pulse 1.25s infinite ease-in-out;
+}
+.dot-pulse > span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.dot-pulse > span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise-in {
+  animation: rise-in 0.26s ease-out both;
+}
